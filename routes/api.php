@@ -1,19 +1,20 @@
 <?php
 
-use App\Http\Controllers\CustomerController;
-use App\Http\Controllers\CustomersController;
-use App\Models\Customer;
+use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\Auth\RegisteredUserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/user', function (Request $request) {
+Route::middleware(['auth:sanctum'])->get('/user', function (Request $request) {
     return $request->user();
-})->middleware('auth:sanctum');
+});
 
-// Route::get(uri: '/customers', action: [CustomerController::class, 'index']);
-// Route::get('/customers/{id}', [CustomerController::class, 'show']);
-// Route::post('/customers', [CustomerController::class, 'store']);
-// Route::put('/customers/{id}', [CustomerController::class, 'update']);
-// Route::delete('/customers/{id}', [CustomerController::class, 'destroy']);
+// تسجيل
+Route::apiResource('/register', RegisteredUserController::class);
 
-Route::apiResource(name: 'customers', controller: CustomersController::class);
+// دخول
+Route::post('/login', [AuthenticatedSessionController::class, 'store']);
+
+// خروج
+Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])
+    ->middleware('auth:sanctum');
